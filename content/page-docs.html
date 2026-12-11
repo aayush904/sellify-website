@@ -1,8 +1,8 @@
-<!--meta {"kind":"page","file":"docs.html","path":"docs","active":"docs","title":"Sellify docs: set up bundles, quantity breaks, gifts and upsells","description":"Step-by-step setup for every Sellify offer type: quantity breaks, bundles, frequently bought together, mix and match, buy X get Y, free gifts, cart goals and upsells."} -->
+<!--meta {"kind":"page","file":"docs.html","path":"docs","active":"docs","title":"Cartezy docs: set up bundles, quantity breaks, gifts and upsells","description":"Step-by-step setup for every Cartezy offer type: quantity breaks, bundles, frequently bought together, mix and match, buy X get Y, free gifts, cart goals and upsells."} -->
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Docs</span></nav>
-    <h1 class="h1">Set up Sellify</h1>
+    <h1 class="h1">Set up Cartezy</h1>
     <p class="lead">Install, turn on the app embed, then create offers. Each section below covers one offer type from start to live. Most take under ten minutes.</p>
   </div>
 </section>
@@ -28,13 +28,13 @@
   <article class="prose">
     <h2 id="getting-started">Getting started</h2>
     <ol class="steps">
-      <li><b>Install Sellify</b> from the <a href="{{INSTALL}}">Shopify App Store</a> and approve the permissions. You start on the Free plan.</li>
-      <li><b>Turn on the app embed.</b> On the app's home screen, under <em>Get set up</em>, click <em>Open theme editor</em>. This opens the theme editor at <em>App embeds</em> with Sellify selected. Switch it on and save. The embed loads the cart features (gifts, goals, upsells) and the shared script.</li>
+      <li><b>Install Cartezy</b> from the <a href="{{INSTALL}}">Shopify App Store</a> and approve the permissions. You start on the Free plan.</li>
+      <li><b>Turn on the app embed.</b> On the app's home screen, under <em>Get set up</em>, click <em>Open theme editor</em>. This opens the theme editor at <em>App embeds</em> with Cartezy selected. Switch it on and save. The embed loads the cart features (gifts, goals, upsells) and the shared script.</li>
       <li><b>Create an offer.</b> Go to <em>Offers &rarr; Create offer</em>, pick a type, choose the products it applies to and set the discount.</li>
-      <li><b>Place the widget</b> (product-page offers only). On the home screen, click <em>Add block to product page</em>; the theme editor opens on a product template with the Sellify block ready to drop in. Move it under the price or the buy buttons and save.</li>
+      <li><b>Place the widget</b> (product-page offers only). On the home screen, click <em>Add block to product page</em>; the theme editor opens on a product template with the Cartezy block ready to drop in. Move it under the price or the buy buttons and save.</li>
       <li><b>Preview, then activate.</b> Check the live preview beside the editor, then press <em>Go live</em>.</li>
     </ol>
-    <div class="note"><b>Works with your theme</b>Sellify supports Online Store 2.0 themes (Dawn and other free Shopify themes, and most paid themes). Vintage themes can use the app embed for cart offers; product-page blocks need a 2.0 theme.</div>
+    <div class="note"><b>Works with your theme</b>Cartezy supports Online Store 2.0 themes (Dawn and other free Shopify themes, and most paid themes). Vintage themes can use the app embed for cart offers; product-page blocks need a 2.0 theme.</div>
 
     <h2 id="quantity-breaks">Quantity breaks</h2>
     <p>Shoppers choose how many to buy from radio cards, and the price per item drops at each tier.</p>
@@ -42,9 +42,9 @@
       <li>Create offer &rarr; <em>Quantity breaks</em>. Choose the products or collections it applies to.</li>
       <li>Add tiers. For each: quantity, discount (percent or amount off per item), label (for example "2 tees"), and optional badge ("Most popular") and subtitle.</li>
       <li>Pick the tier that's selected by default. The middle tier is a good start.</li>
-      <li>Add the <em>Sellify offers</em> block to your product template and save.</li>
+      <li>Add the <em>Cartezy offers</em> block to your product template and save.</li>
     </ol>
-    <p>When the shopper clicks the buy button, Sellify adds the selected variant at the tier quantity. The discount is applied at checkout by a Shopify Function, based on how many of that product are in the cart, so it's always right even if the shopper changes the quantity in the cart.</p>
+    <p>When the shopper clicks the buy button, Cartezy adds the selected variant at the tier quantity. The discount is applied at checkout by a Shopify Function, based on how many of that product are in the cart, so it's always right even if the shopper changes the quantity in the cart.</p>
 
     <h2 id="bundles">Bundles</h2>
     <p>A fixed set of products sold together for a lower price.</p>
@@ -98,20 +98,20 @@
     <ol class="steps">
       <li>Create offer &rarr; <em>Cart upsell</em> or <em>Checkout upsell</em> (Growth for the thank-you page; Plus for inside checkout). Choose which products trigger it and which products to suggest.</li>
       <li>Optionally add a discount on the suggested item.</li>
-      <li>For checkout upsells, open <em>Settings &rarr; Checkout</em> in Shopify admin and add the Sellify block to checkout or the thank-you page.</li>
+      <li>For checkout upsells, open <em>Settings &rarr; Checkout</em> in Shopify admin and add the Cartezy block to checkout or the thank-you page.</li>
     </ol>
     <p>Products already in the cart are never suggested.</p>
 
     <h2 id="discounts">Discounts &amp; stacking</h2>
-    <p>Each active offer is one automatic discount in Shopify, named after the offer's checkout label. You'll see them under <em>Discounts</em> in Shopify admin. Don't edit them there; change the offer in Sellify instead.</p>
-    <p>By default every Sellify discount combines with order and shipping discounts, so customers' promo codes keep working. To stop an offer from stacking, open it and switch off the combinations you don't want under <em>Discount stacking</em>.</p>
-    <p>If two Sellify offers apply to the same item, the one with the lower priority number wins.</p>
+    <p>Each active offer is one automatic discount in Shopify, named after the offer's checkout label. You'll see them under <em>Discounts</em> in Shopify admin. Don't edit them there; change the offer in Cartezy instead.</p>
+    <p>By default every Cartezy discount combines with order and shipping discounts, so customers' promo codes keep working. To stop an offer from stacking, open it and switch off the combinations you don't want under <em>Discount stacking</em>.</p>
+    <p>If two Cartezy offers apply to the same item, the one with the lower priority number wins.</p>
 
     <h2 id="orders">Orders &amp; fulfilment</h2>
     <ul>
       <li>Bundle, bought-together and mix &amp; match lines carry a visible <code>Bundle</code> property with the offer name. It prints on Shopify's packing slips and is included in the order data sent to fulfilment apps.</li>
       <li>Gift lines carry a gift marker.</li>
-      <li>Orders that include a Sellify bundle are tagged <code>sellify-bundle</code>, so you can filter, report on or route them.</li>
+      <li>Orders that include a Cartezy bundle are tagged <code>sellify-bundle</code>, so you can filter, report on or route them.</li>
       <li>Offer analytics (views, adds and attributed revenue) are on the offer's page in the app (Growth and Plus).</li>
     </ul>
 
@@ -124,7 +124,7 @@
     <h3>The discount doesn't apply at checkout</h3>
     <p>Check that the cart holds a complete set (for bundles) or enough items (for tiers). If a customer's code removes the bundle discount, check the offer's discount combinations and the code's own combination settings in Shopify.</p>
     <h3>The cart doesn't update after adding</h3>
-    <p>Some themes need a refresh to show new items. In the theme editor, open <em>App embeds &rarr; Sellify</em> and turn on <em>Refresh the cart drawer after Sellify changes</em>, or email us your theme name and we'll add support.</p>
-    <p>Still stuck? Email <a href="mailto:support@sellify.site">support@sellify.site</a> with your shop domain and a link to the product.</p>
+    <p>Some themes need a refresh to show new items. In the theme editor, open <em>App embeds &rarr; Cartezy</em> and turn on <em>Refresh the cart drawer after Cartezy changes</em>, or email us your theme name and we'll add support.</p>
+    <p>Still stuck? Email <a href="mailto:support@cartezy.store">support@cartezy.store</a> with your shop domain and a link to the product.</p>
   </article>
 </div>

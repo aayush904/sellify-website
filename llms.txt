@@ -1,6 +1,6 @@
-# Sellify
+# Cartezy
 
-> Sellify is a Shopify app for bundles and upsells: quantity breaks, fixed bundles, frequently bought together, mix and match, buy X get Y, automatic free gifts, cart goal progress bars, cart upsells and checkout / thank-you page upsells. Its promise is "bundles and upsells that never break your cart", with flat pricing that never rises with a store's sales.
+> Cartezy is a Shopify app for bundles and upsells: quantity breaks, fixed bundles, frequently bought together, mix and match, buy X get Y, automatic free gifts, cart goal progress bars, cart upsells and checkout / thank-you page upsells. Its promise is "bundles and upsells that never break your cart", with flat pricing that never rises with a store's sales.
 
 ## How it works
 - Each active offer is one Shopify automatic discount, calculated at checkout by a Shopify Function from the cart's actual contents, so prices follow product price changes and only complete bundle sets are discounted.
@@ -10,7 +10,7 @@
 - Widgets are theme app blocks plus an app embed; styling (colour, layout, text) is set in the theme editor or the app. No theme code.
 
 ## Pricing (USD per month, flat)
-- Free $0: 5 live offers, every storefront offer type, "Powered by Sellify" credit.
+- Free $0: 5 live offers, every storefront offer type, "Powered by Cartezy" credit.
 - Growth $9.99/month or $99/year: unlimited offers, thank-you page upsells, offer analytics, no branding.
 - Plus $39.99/month or $399/year: everything in Growth plus one-click upsells inside checkout (Shopify Plus stores only).
 - 14-day free trial on paid plans. Development stores get every feature free. Flat prices with no revenue or order caps.
@@ -19,12 +19,12 @@
 - Stores shop domain, offers and anonymous offer analytics. No customer personal data.
 
 ## Pages
-- [Home](https://sellify.site/)
-- [Setup docs for every offer type](https://sellify.site/docs)
-- [Guide: Shopify product bundles](https://sellify.site/shopify-product-bundles)
-- [Guide: Shopify quantity breaks](https://sellify.site/shopify-quantity-breaks)
-- [Guide: choosing a Shopify upsell app](https://sellify.site/shopify-upsell-app-guide)
-- [Guide: free gift with purchase on Shopify](https://sellify.site/shopify-free-gift-with-purchase)
-- [All guides](https://sellify.site/guides)
-- [Privacy policy](https://sellify.site/privacy)
+- [Home](https://cartezy.store/)
+- [Setup docs for every offer type](https://cartezy.store/docs)
+- [Guide: Shopify product bundles](https://cartezy.store/shopify-product-bundles)
+- [Guide: Shopify quantity breaks](https://cartezy.store/shopify-quantity-breaks)
+- [Guide: choosing a Shopify upsell app](https://cartezy.store/shopify-upsell-app-guide)
+- [Guide: free gift with purchase on Shopify](https://cartezy.store/shopify-free-gift-with-purchase)
+- [All guides](https://cartezy.store/guides)
+- [Privacy policy](https://cartezy.store/privacy)
 - [Install on the Shopify App Store](https://apps.shopify.com/sellify)

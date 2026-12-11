@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds every page of the Sellify site from content/*.html.
+Builds every page of the Cartezy site from content/*.html.
 
 Each content file starts with a JSON block inside <!--meta ... -->, then the
 page body. Files whose meta has "kind": "guide" become guide articles (their
@@ -17,8 +17,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-BASE = "https://sellify.site/"
-INSTALL = "https://apps.shopify.com/sellify"
+BASE = "https://cartezy.store/"
+INSTALL = "https://app.cartezy.store/"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700"
          "&amp;family=Inter:wght@400..600&amp;display=swap")
 TODAY = date.today().isoformat()
@@ -90,7 +90,7 @@ def head(p, jsonld):
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="{p.get("og_type", "website")}">
-<meta property="og:site_name" content="Sellify">
+<meta property="og:site_name" content="Cartezy">
 <meta property="og:title" content="{esc(p.get("og_title", p["title"]))}">
 <meta property="og:description" content="{esc(p["description"])}">
 <meta property="og:url" content="{url}">
@@ -117,7 +117,7 @@ def header(active):
         f'        <li><a href="{h}"{CUR if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
     return f"""<header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="/" aria-label="Sellify home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">sellify</a>
+    <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">cartezy</a>
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
 {items}
@@ -141,7 +141,7 @@ def footer(guides, cta=True):
       <img src="/assets/mark-reversed.svg" alt="" width="56" height="56">
       <h2 class="h1" id="cta-h">Add your first bundle in ten minutes</h2>
       <p class="lead">Start on the free plan. No code, no theme edits, and a price that stays the same however much you sell.</p>
-      <a class="btn btn-primary" href="{INSTALL}">Install Sellify free {ICONS["arrow"]}</a>
+      <a class="btn btn-primary" href="{INSTALL}">Install Cartezy free {ICONS["arrow"]}</a>
     </div>
   </div>
 </section>""" if cta else ""
@@ -151,14 +151,14 @@ def footer(guides, cta=True):
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="/" aria-label="Sellify home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">sellify</a>
+        <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">cartezy</a>
         <p>Bundles, quantity breaks and upsells for Shopify that never break your cart. Flat pricing that never rises with your sales.</p>
       </div>
       <div>
         <h4>Product</h4>
         <ul>
           <li><a href="/#features">Offer types</a></li>
-          <li><a href="/#compare">Why Sellify</a></li>
+          <li><a href="/#compare">Why Cartezy</a></li>
           <li><a href="/#pricing">Pricing</a></li>
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="{INSTALL}">Shopify App Store</a></li>
@@ -175,12 +175,12 @@ def footer(guides, cta=True):
         <h4>Help</h4>
         <ul>
           <li><a href="/docs">Setup docs</a></li>
-          <li><a href="mailto:support@sellify.site">support@sellify.site</a></li>
+          <li><a href="mailto:support@cartezy.store">support@cartezy.store</a></li>
           <li><a href="/privacy">Privacy policy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-base"><span>&copy; {date.today().year} Sellify. Made for Shopify merchants.</span><span>Shopify is a trademark of Shopify Inc. Sellify is an independent app.</span></div>
+    <div class="foot-base"><span>&copy; {date.today().year} Cartezy. Made for Shopify merchants.</span><span>Shopify is a trademark of Shopify Inc. Cartezy is an independent app.</span></div>
   </div>
 </footer>
 </body>
@@ -188,8 +188,8 @@ def footer(guides, cta=True):
 """
 
 
-ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Sellify", "url": BASE,
-       "logo": BASE + "assets/mark-colour.svg", "email": "support@sellify.site"}
+ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Cartezy", "url": BASE,
+       "logo": BASE + "assets/mark-colour.svg", "email": "support@cartezy.store"}
 
 
 def guide_page(p, guides):
@@ -198,7 +198,7 @@ def guide_page(p, guides):
     url = BASE + p["path"]
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["description"],
            "datePublished": p.get("date", TODAY), "dateModified": TODAY, "mainEntityOfPage": url,
-           "author": {"@type": "Organization", "name": "Sellify"}, "publisher": ORG, "image": BASE + "og.png"},
+           "author": {"@type": "Organization", "name": "Cartezy"}, "publisher": ORG, "image": BASE + "og.png"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
               {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE + "guides"},
@@ -237,7 +237,7 @@ def hub(guides):
         <p>{esc(g["description"])}</p>
         <span class="more">Read the guide &rarr;</span>
       </a>""" for g in guides)
-    p = {"path": "guides", "title": "Shopify bundle and upsell guides | Sellify",
+    p = {"path": "guides", "title": "Shopify bundle and upsell guides | Cartezy",
          "description": "Practical guides to product bundles, quantity breaks, free gifts and upsells on Shopify: what to offer, how to price it and how to set it up."}
     return head(p, [ORG]) + header("guides") + f"""<section class="page-hero">
   <div class="wrap">

@@ -1,10 +1,10 @@
 # sellify-website
 
-Static marketing site for Sellify (Shopify bundles and upsells app). No framework, no build step beyond `build.py`.
+Static marketing site for Cartezy (Shopify bundles and upsells app). No framework, no build step beyond `build.py`.
 
-- **Domain:** `https://sellify.site` is a **placeholder**. When the real domain is chosen, replace it in `build.py` (`BASE`), `robots.txt`, `llms.txt` and re-run `python3 build.py`.
+- **Domain:** `https://cartezy.store` is a **placeholder**. When the real domain is chosen, replace it in `build.py` (`BASE`), `robots.txt`, `llms.txt` and re-run `python3 build.py`.
 - **Install link:** `https://apps.shopify.com/sellify` is a placeholder until the listing is live (`INSTALL` in `build.py`, plus guide bodies in `content/`).
-- **Support email:** `support@sellify.site` / `privacy@sellify.site` placeholders.
+- **Support email:** `support@cartezy.store` / `privacy@cartezy.store` placeholders.
 
 ## Edit and build
 All HTML pages are generated. Edit `content/*.html`, then run:
