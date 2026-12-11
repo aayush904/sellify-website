@@ -10,10 +10,10 @@
 - Widgets are theme app blocks plus an app embed; styling (colour, layout, text) is set in the theme editor or the app. No theme code.
 
 ## Pricing (USD per month, flat)
-- Free: 2 active offers, all offer types except checkout upsells.
-- Starter $19: unlimited offers, all types except checkout upsells, offer analytics.
-- Pro $49: everything plus checkout and thank-you page upsells, A/B tests of offer text, priority support.
-- 14-day free trial on paid plans. Development stores get Pro free. Price never depends on revenue, orders or traffic.
+- Free $0: 5 live offers, every storefront offer type, "Powered by Sellify" credit.
+- Growth $9.99/month or $99/year: unlimited offers, thank-you page upsells, offer analytics, no branding.
+- Plus $39.99/month or $399/year: everything in Growth plus one-click upsells inside checkout (Shopify Plus stores only).
+- 14-day free trial on paid plans. Development stores get every feature free. Flat prices with no revenue or order caps.
 
 ## Privacy
 - Stores shop domain, offers and anonymous offer analytics. No customer personal data.
