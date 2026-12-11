@@ -1,0 +1,50 @@
+<!--meta {"kind":"guide","path":"shopify-free-gift-with-purchase","order":4,"icon":"gift","read":7,"crumb":"Free gift with purchase","title":"Free gift with purchase on Shopify: how to set it up properly","h1":"How to offer a free gift with purchase on Shopify","intro":"How to choose the gift and the threshold, how to add the gift automatically, and how to make sure it actually ships with the order.","description":"Set up a free gift with purchase on Shopify: picking the gift, setting the cart threshold, adding it automatically, showing progress in the cart, and making sure it ships."} -->
+<h2 id="why">Why a free gift works</h2>
+<p>A gift with purchase gives shoppers a concrete reason to add one more item, without cutting the price of your main products. It's a good fit when you have a low-cost item with high perceived value: a travel size, a tote, a sample.</p>
+
+<h2 id="gift">Choosing the gift</h2>
+<ul>
+  <li><b>Low cost to you, useful to them.</b> Samples and accessories work well.</li>
+  <li><b>Related to what they're buying.</b> A gift that introduces another product they might buy later works double.</li>
+  <li><b>Easy to ship.</b> Light, small, and in stock. A gift you can't send is worse than no gift.</li>
+</ul>
+
+<h2 id="threshold">Setting the threshold</h2>
+<p>Start from your average order value (in Shopify Analytics). A threshold a little above it nudges many orders up without being out of reach. If you also offer free shipping at an amount, put the gift above it so the cart has two steps to reach.</p>
+<table>
+  <thead><tr><th>Step</th><th>Example threshold</th><th>Reward</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>$50</td><td>Free shipping</td></tr>
+    <tr><td>2</td><td>$60</td><td>Free canvas tote</td></tr>
+  </tbody>
+</table>
+<p>A progress bar in the cart ("$10.00 away from a free tote") makes the next step visible. See <a href="/docs#cart-goals">cart goals</a>.</p>
+
+<h2 id="auto">Adding the gift automatically</h2>
+<p>Asking shoppers to add the gift themselves and then enter a code loses some of them. An automatic gift should:</p>
+<ol>
+  <li>Be added the moment the cart reaches the threshold.</li>
+  <li>Be removed if the cart drops below it.</li>
+  <li>Never be added twice.</li>
+  <li>Be free through a real Shopify discount at checkout, not just a price shown in the cart.</li>
+</ol>
+
+<h2 id="ship">Making sure it ships</h2>
+<p>The most common complaint about gift apps is a gift promised in the cart and missing from the box. Avoid that by making the gift a real line on the order (at 100% off), marked as a gift so it's visible on the packing slip and in your 3PL's data. Keep the gift product's inventory tracked, so you stop offering it when it runs out.</p>
+
+<h2 id="setup">Setting up a free gift with Sellify</h2>
+<ol class="steps">
+  <li>Create offer &rarr; <em>Free gift</em>. Pick the gift variant and the minimum subtotal.</li>
+  <li>Turn on the Sellify app embed in the theme editor, which adds and removes the gift as the cart changes.</li>
+  <li>Optionally add a <em>Cart goals</em> offer so shoppers see their progress.</li>
+</ol>
+<p>Want "buy 2, get 1 free" instead of a cart threshold? Use a <a href="/docs#buy-x-get-y">buy X get Y</a> offer.</p>
+<div class="inline-cta"><h3 style="margin-top:0">Add a free gift in minutes</h3><p>Free gifts are on every Sellify plan, including Free.</p><a class="btn btn-primary btn-sm" href="https://apps.shopify.com/sellify">Install Sellify free</a></div>
+
+<h2 id="faq">FAQ</h2>
+<h3 class="q">Can I offer a free gift without an app?</h3>
+<p>Shopify's buy X get Y automatic discount can make an item free, but the shopper has to add the gift to the cart themselves. An app adds and removes it automatically.</p>
+<h3 class="q">Does the free gift count towards the threshold?</h3>
+<p>No. With Sellify the threshold is the cart subtotal of everything except the gift, so a gift can't qualify itself.</p>
+<h3 class="q">What if the gift is out of stock?</h3>
+<p>If inventory is tracked and the gift is unavailable, Sellify doesn't add it, and the cart message stops promising it.</p>
