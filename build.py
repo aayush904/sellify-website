@@ -69,7 +69,7 @@ def load():
     return pages
 
 
-NAV = [("/#features", "Features", "features"), ("/#pricing", "Pricing", "pricing"),
+NAV = [("/features", "Features", "features"), ("/pricing", "Pricing", "pricing"),
        ("/docs", "Docs", "docs"), ("/guides", "Guides", "guides")]
 
 
@@ -157,10 +157,10 @@ def footer(guides, cta=True):
       <div>
         <h4>Product</h4>
         <ul>
-          <li><a href="/#features">Offer types</a></li>
-          <li><a href="/#compare">Why Cartezy</a></li>
-          <li><a href="/#pricing">Pricing</a></li>
-          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/features">Offer types</a></li>
+          <li><a href="/features#compare">Why Cartezy</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/pricing#faq">FAQ</a></li>
           <li><a href="{INSTALL}">Shopify App Store</a></li>
         </ul>
       </div>

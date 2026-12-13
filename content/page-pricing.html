@@ -1,0 +1,73 @@
+<!--meta {"kind": "page", "file": "pricing.html", "path": "pricing", "active": "pricing", "title": "Cartezy pricing: Free, Growth $9.99, Plus $39.99", "description": "Flat pricing with no revenue or order caps: Free, Growth at $9.99 a month and Plus at $39.99 a month.", "jsonld": [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cartezy", "applicationCategory": "BusinessApplication", "operatingSystem": "Shopify", "url": "https://cartezy.store/", "description": "Bundles, quantity breaks, free gifts, cart goals and upsells for Shopify stores, with flat pricing that never rises with sales.", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Growth", "price": "9.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Plus", "price": "39.99", "priceCurrency": "USD"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my price go up if my sales grow?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cartezy plans are flat: Free, Growth at $9.99 a month and Plus at $39.99 a month, with no revenue or order caps. The price never depends on your revenue, orders or traffic."}}, {"@type": "Question", "name": "Do Cartezy discounts work with my customers' promo codes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by default. Every Cartezy discount is created so it combines with order, product and shipping discounts. You can switch combining off per offer."}}, {"@type": "Question", "name": "Will bundles show on my packing slips?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every bundled item carries a visible line property such as Bundle: Summer starter kit, which prints on packing slips and is passed to fulfilment apps. Orders are also tagged sellify-bundle."}}, {"@type": "Question", "name": "Do I need to edit theme code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Widgets are theme app blocks and an app embed that you add in the theme editor. Colours, layout and text are settings."}}, {"@type": "Question", "name": "What happens when I uninstall?", "acceptedAnswer": {"@type": "Answer", "text": "Cartezy's discounts stop applying and its app blocks stop rendering. Nothing is left in your theme code. Billing stops through Shopify straight away."}}]}]} -->
+<section class="section" id="pricing" aria-labelledby="pricing-h">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h1 class="display" id="pricing-h">Simple prices that never rise with your sales</h1>
+      <p class="lead">Pick a plan for the features you need. Sell twice as much next month and you pay the same.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <p class="for">For trying Cartezy and smaller catalogues.</p>
+        <div class="price">$0<span>/ month</span></div>
+        <div class="price-note">Free for as long as you like</div>
+        <ul>
+          <li>{{ICON:check}}5 live offers</li>
+          <li>{{ICON:check}}Every storefront offer type</li>
+          <li>{{ICON:check}}Stack-safe discounts</li>
+          <li>{{ICON:check}}Bundles on packing slips</li>
+          <li>{{ICON:check}}Small "Powered by Cartezy" line</li>
+        </ul>
+        <a class="btn btn-ghost" href="{{INSTALL}}">Install free</a>
+      </div>
+      <div class="plan pop reveal">
+        <span class="ribbon">Most stores</span>
+        <h3>Growth</h3>
+        <p class="for">For stores running offers across the catalogue.</p>
+        <div class="price">$9.99<span>/ month</span></div>
+        <div class="price-note">Or $99 a year · 14-day free trial</div>
+        <ul>
+          <li>{{ICON:check}}Unlimited live offers</li>
+          <li>{{ICON:check}}Thank-you page upsells</li>
+          <li>{{ICON:check}}Offer analytics: views, adds and revenue</li>
+          <li>{{ICON:check}}Remove "Powered by Cartezy"</li>
+          <li>{{ICON:check}}Email support</li>
+        </ul>
+        <a class="btn btn-primary" href="{{INSTALL}}">Start free trial</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Plus</h3>
+        <p class="for">For Shopify Plus stores that want offers inside checkout.</p>
+        <div class="price">$39.99<span>/ month</span></div>
+        <div class="price-note">Or $399 a year · 14-day free trial</div>
+        <ul>
+          <li>{{ICON:check}}Everything in Growth</li>
+          <li>{{ICON:check}}One-click upsells inside checkout</li>
+          <li>{{ICON:check}}Shopify Plus stores only</li>
+        </ul>
+        <a class="btn btn-ghost" href="{{INSTALL}}">Start free trial</a>
+      </div>
+    </div>
+    <div class="price-band reveal">{{ICON:shield}}<span>Flat prices: no revenue or order caps, and your price never depends on sales or traffic. Development stores get every feature free. Billed through Shopify, cancel any time.</span></div>
+  </div>
+</section>
+
+<section class="section section-paper" id="faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h1" id="faq-h">Questions merchants ask</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Will my price go up if my sales grow?</summary><div><p>No. Cartezy plans are flat: Free, Growth at $9.99 a month and Plus at $39.99 a month, with no revenue or order caps. The price never depends on your revenue, orders or traffic, and we will never move you to a higher plan automatically.</p></div></details>
+      <details><summary>Do Cartezy discounts work with my customers' promo codes?</summary><div><p>Yes, by default. Every Cartezy discount is created so it combines with order, product and shipping discounts, so a customer's welcome code still works on a bundle. If you'd rather not allow stacking on a particular offer, switch it off in that offer's settings.</p></div></details>
+      <details><summary>Will bundles show on my packing slips and in my 3PL?</summary><div><p>Yes. Cartezy sells the real products, not a stand-in "bundle product". Each bundled line carries a visible property such as <em>Bundle: Weekend kit</em>, which appears on the order page, on packing slips and in the order data your fulfilment app receives. Bundle orders are also tagged <code>sellify-bundle</code>.</p></div></details>
+      <details><summary>What if the shopper picks a size or colour that's out of stock?</summary><div><p>The widget only offers variants that are available. If something sells out between page load and the click, nothing is added and the shopper sees which item is unavailable. A bundle is never added half-complete.</p></div></details>
+      <details><summary>Do I need to edit theme code?</summary><div><p>No. Widgets are theme app blocks and an app embed that you add in Shopify's theme editor. Colours, layout and text are settings. It works with Online Store 2.0 themes, including Dawn and other free Shopify themes.</p></div></details>
+      <details><summary>Does Cartezy slow down my store?</summary><div><p>Widgets load one small script with the app embed, and offer data is stored in your shop so they render without extra requests to our servers. Live prices and stock come from your own store.</p></div></details>
+      <details><summary>What happens when I uninstall?</summary><div><p>Cartezy's discounts stop applying and its app blocks stop rendering. Nothing is written into your theme files, so there's nothing to clean up. Billing stops through Shopify straight away, and your shop's Cartezy data is deleted when Shopify sends its data-deletion request, 48 hours after uninstall.</p></div></details>
+      <details><summary>Does Cartezy collect my customers' personal data?</summary><div><p>No. Cartezy stores your shop domain, your offers and anonymous counts of views and adds. It doesn't store customer names, emails or addresses. Read the <a href="/privacy">privacy policy</a>.</p></div></details>
+    </div>
+  </div>
+</section>
