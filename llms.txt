@@ -6,7 +6,7 @@
 - Each active offer is one Shopify automatic discount, calculated at checkout by a Shopify Function from the cart's actual contents, so prices follow product price changes and only complete bundle sets are discounted.
 - Discounts combine with order, product and shipping discounts (customer promo codes) by default; merchants can switch this off per offer.
 - Widgets add the exact variant the shopper selected, with all bundle items in one cart request (all or nothing).
-- Bundled lines carry a visible "Bundle: <name>" line property that prints on packing slips and reaches 3PLs; bundle orders are tagged sellify-bundle.
+- Bundled lines carry a visible "Bundle: <name>" line property that prints on packing slips and reaches 3PLs.
 - Widgets are theme app blocks plus an app embed; styling (colour, layout, text) is set in the theme editor or the app. No theme code.
 
 ## Pricing (USD per month, flat)
@@ -27,4 +27,4 @@
 - [Guide: free gift with purchase on Shopify](https://cartezy.store/shopify-free-gift-with-purchase)
 - [All guides](https://cartezy.store/guides)
 - [Privacy policy](https://cartezy.store/privacy)
-- [Install on the Shopify App Store](https://apps.shopify.com/sellify)
+- [Install on the Shopify App Store](https://app.cartezy.store/)

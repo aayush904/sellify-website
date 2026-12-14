@@ -11,6 +11,6 @@
     ] }
   ],
   "redirects": [
-    { "source": "/install", "destination": "https://apps.shopify.com/sellify", "permanent": false }
+    { "source": "/install", "destination": "https://app.cartezy.store/", "permanent": false }
   ]
 }
