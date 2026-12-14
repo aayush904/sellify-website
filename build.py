@@ -257,9 +257,134 @@ def hub(guides):
 
 def sitemap(pages, guides):
     urls = [("", "1.0")] + [(p["path"], "0.6") for p in pages if not p.get("noindex") and p["path"] != ""] \
-        + [("guides", "0.7")] + [(g["path"], "0.8") for g in guides]
+        + [("guides", "0.7")] + [(g["path"], "0.8") for g in guides] \
+        + [("docs", "0.7")] + [("docs/" + d["slug"], "0.6") for d in DOCS]
     rows = "\n".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>" for u, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{rows}\n</urlset>\n'
+
+
+# ---------------------------------------------------------------- docs: one page and one film per function
+import sys
+sys.path.insert(0, str(ROOT / "content"))
+from docs_pages import DOCS  # noqa: E402
+
+SIZES = json.loads((ROOT / "assets/img/docs/sizes.json").read_text())
+VID = ROOT / "assets/video/docs"
+
+
+def has_film(d):
+    return bool(d.get("film")) and (VID / f'{d["film"]}.mp4').exists()
+
+
+def shot(m):
+    name, alt = m.group(1), m.group(2)
+    w, h = SIZES[name]
+    small = f"/assets/img/docs/{name}-720.webp 720w, " if (ROOT / f"assets/img/docs/{name}-720.webp").exists() else ""
+    return (f'<figure class="doc-shot"><a href="/assets/img/docs/{name}.webp"><img src="/assets/img/docs/{name}.webp" '
+            f'srcset="{small}/assets/img/docs/{name}.webp {w}w" sizes="(max-width: 760px) 100vw, 720px" '
+            f'width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async"></a></figure>')
+
+
+def film_tag(f, title):
+    return (f'<video class="doc-film" controls playsinline preload="none" poster="/assets/video/docs/{f}.jpg" '
+            f'width="1280" height="720" aria-label="{esc(title)}"><source src="/assets/video/docs/{f}.mp4" type="video/mp4">'
+            f'<track kind="captions" src="/assets/video/docs/{f}.vtt" srclang="en" label="English" default></video>')
+
+
+def first_shot(d):
+    m = re.search(r"SHOT:([\w-]+)", "".join(x[2] for x in d["sections"]))
+    return BASE + (f"assets/img/docs/{m.group(1)}.webp" if m else "og.png")
+
+
+def doc_page(i, d, guides):
+    path = "docs/" + d["slug"]
+    url = BASE + path
+    nxt = DOCS[(i + 1) % len(DOCS)]
+    body = ""
+    for sid, h, html_ in d["sections"]:
+        html_ = re.sub(r"\{\{SHOT:([\w-]+)\|([^}]+)\}\}", shot, html_).replace("{{INSTALL}}", INSTALL)
+        body += f'\n<h2 id="{sid}">{esc(h)}</h2>{html_}\n'
+    toc = "\n".join(f'      <li><a href="#{sid}">{esc(h)}</a></li>' for sid, h, _ in d["sections"])
+    film = ""
+    ld = [{"@context": "https://schema.org", "@type": "TechArticle", "headline": d["title"], "description": d["desc"],
+           "dateModified": TODAY, "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "Cartezy"}, "publisher": ORG,
+           "image": first_shot(d)},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+              {"@type": "ListItem", "position": 2, "name": "Docs", "item": BASE + "docs"},
+              {"@type": "ListItem", "position": 3, "name": d["nav"], "item": url}]}]
+    if has_film(d):
+        film = film_tag(d["film"], d["title"])
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": d["title"], "description": d["desc"],
+                   "thumbnailUrl": f'{BASE}assets/video/docs/{d["film"]}.jpg', "contentUrl": f'{BASE}assets/video/docs/{d["film"]}.mp4',
+                   "uploadDate": "2026-12-14"})
+    side = "\n".join(f'      <li><a href="/docs/{o["slug"]}"{CUR if o is d else ""}>{esc(o["nav"])}</a></li>' for o in DOCS)
+    p = {"path": path, "title": f'{d["title"]} | Cartezy docs', "description": d["desc"], "og_type": "article"}
+    return head(p, ld) + header("docs") + f"""
+<section class="page-hero doc-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/docs">Docs</a> / <span aria-current="page">{esc(d["nav"])}</span></nav>
+    <h1 class="h1" style="max-width:860px">{esc(d["title"])}</h1>
+    <p class="lead">{esc(d["lede"])}</p>
+  </div>
+</section>
+<div class="wrap article-grid">
+  <aside class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+{toc}
+    </ol>
+    <h2 class="toc-more">All docs</h2>
+    <ol>
+{side}
+    </ol>
+  </aside>
+  <article class="prose docs-prose">
+{film}{body}
+    <p class="doc-next">Next: <a href="/docs/{nxt["slug"]}">{esc(nxt["nav"])} &rarr;</a></p>
+  </article>
+</div>
+""" + footer(guides)
+
+
+def docs_hub(guides):
+    films = [d for d in DOCS if has_film(d)]
+    desc = "Step-by-step Cartezy setup with real screenshots and short videos: getting started, every offer type, the cart drawer, A/B tests and analytics."
+    ld = [ORG, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Cartezy docs", "url": BASE + "docs", "description": desc}] + [
+        {"@context": "https://schema.org", "@type": "VideoObject", "name": d["title"], "description": d["desc"],
+         "thumbnailUrl": f'{BASE}assets/video/docs/{d["film"]}.jpg', "contentUrl": f'{BASE}assets/video/docs/{d["film"]}.mp4',
+         "uploadDate": "2026-12-14"} for d in films]
+    cards = "\n".join(f"""      <a class="card doc-card" href="/docs/{d["slug"]}">
+        <h2>{esc(d["nav"])}</h2>
+        <p>{esc(d["lede"])}</p>
+        <span class="more">Read the steps &rarr;</span>
+      </a>""" for d in DOCS)
+    vids = "\n".join(f"""      <figure class="film-card">{film_tag(d["film"], d["title"])}
+        <figcaption><a href="/docs/{d["slug"]}">{esc(d["nav"])}</a></figcaption></figure>""" for d in films)
+    vsec = f"""
+<section class="section" aria-labelledby="films-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2" id="films-h">Watch how each one works</h2>
+    <div class="film-grid">
+{vids}
+    </div>
+  </div>
+</section>""" if films else ""
+    p = {"path": "docs", "title": "Cartezy docs: set up bundles, quantity breaks, gifts and upsells", "description": desc}
+    return head(p, ld) + header("docs") + f"""
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Docs</span></nav>
+    <h1 class="h1">Set up Cartezy</h1>
+    <p class="lead">Every page uses screenshots of the real app, and most have a short video. Start with getting started, then open the offer you want.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="wrap"><div class="cards doc-cards">
+{cards}
+  </div></div>
+</section>{vsec}
+""" + footer(guides)
 
 
 def main():
@@ -273,6 +398,12 @@ def main():
             + footer(guides, cta=p.get("cta", True))
         (ROOT / p["file"]).write_text(out)
     (ROOT / "guides.html").write_text(hub(guides))
+    (ROOT / "docs").mkdir(exist_ok=True)
+    for i, d in enumerate(DOCS):
+        (ROOT / f'docs/{d["slug"]}.html').write_text(doc_page(i, d, guides))
+    hub_html = docs_hub(guides)
+    (ROOT / "docs.html").write_text(hub_html)
+    (ROOT / "docs/index.html").write_text(hub_html)  # GitHub Pages may send /docs to the folder
     (ROOT / "sitemap.xml").write_text(sitemap(pages, guides))
     print(f"built {len(pages)} pages, {len(guides)} guides, guides.html, sitemap.xml")
 
