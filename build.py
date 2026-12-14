@@ -175,8 +175,9 @@ def footer(guides, cta=True):
         <h4>Help</h4>
         <ul>
           <li><a href="/docs">Setup docs</a></li>
-          <li><a href="mailto:support@cartezy.store">support@cartezy.store</a></li>
+          <li><a href="mailto:aayushat902@gmail.com">aayushat902@gmail.com</a></li>
           <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of service</a></li>
         </ul>
       </div>
     </div>
@@ -189,7 +190,7 @@ def footer(guides, cta=True):
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Cartezy", "url": BASE,
-       "logo": BASE + "assets/mark-colour.svg", "email": "support@cartezy.store"}
+       "logo": BASE + "assets/mark-colour.svg", "email": "aayushat902@gmail.com"}
 
 
 def guide_page(p, guides):
