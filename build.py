@@ -86,9 +86,9 @@ def head(p, jsonld):
 <title>{esc(p["title"])}</title>
 <meta name="description" content="{esc(p["description"])}">
 {robots}{canon}<meta name="theme-color" content="#14112B">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-v2.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32-v2.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-v2.png">
 <meta property="og:type" content="{p.get("og_type", "website")}">
 <meta property="og:site_name" content="Cartezy">
 <meta property="og:title" content="{esc(p.get("og_title", p["title"]))}">
@@ -117,7 +117,7 @@ def header(active):
         f'        <li><a href="{h}"{CUR if k == active else ""}>{t}</a></li>' for h, t, k in NAV)
     return f"""<header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">cartezy</a>
+    <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour-v2.svg" alt="" width="30" height="30">cartezy</a>
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
 {items}
@@ -138,7 +138,7 @@ def footer(guides, cta=True):
 <section class="section" aria-labelledby="cta-h">
   <div class="wrap">
     <div class="cta-box reveal">
-      <img src="/assets/mark-reversed.svg" alt="" width="56" height="56">
+      <img src="/assets/mark-reversed-v2.svg" alt="" width="56" height="56">
       <h2 class="h1" id="cta-h">Add your first bundle in ten minutes</h2>
       <p class="lead">Start on the free plan. No code, no theme edits, and a price that stays the same however much you sell.</p>
       <a class="btn btn-primary" href="{INSTALL}">Install Cartezy free {ICONS["arrow"]}</a>
@@ -151,7 +151,7 @@ def footer(guides, cta=True):
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour.svg" alt="" width="30" height="30">cartezy</a>
+        <a class="logo" href="/" aria-label="Cartezy home"><img src="/assets/mark-colour-v2.svg" alt="" width="30" height="30">cartezy</a>
         <p>Bundles, quantity breaks and upsells for Shopify that never break your cart. Flat pricing that never rises with your sales.</p>
       </div>
       <div>
@@ -190,7 +190,7 @@ def footer(guides, cta=True):
 
 
 ORG = {"@context": "https://schema.org", "@type": "Organization", "name": "Cartezy", "url": BASE,
-       "logo": BASE + "assets/mark-colour.svg", "email": "aayushat902@gmail.com"}
+       "logo": BASE + "assets/mark-colour-v2.svg", "email": "aayushat902@gmail.com"}
 
 
 def guide_page(p, guides):
