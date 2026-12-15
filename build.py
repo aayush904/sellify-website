@@ -349,7 +349,7 @@ def doc_page(i, d, guides):
 
 def docs_hub(guides):
     films = [d for d in DOCS if has_film(d)]
-    desc = "Step-by-step Cartezy setup with real screenshots and short videos: getting started, every offer type, the cart drawer, A/B tests and analytics."
+    desc = "Step-by-step Cartezy setup with real screenshots and short videos: getting started, every offer type, the cart drawer, offer A/B tests and analytics."
     ld = [ORG, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Cartezy docs", "url": BASE + "docs", "description": desc}] + [
         {"@context": "https://schema.org", "@type": "VideoObject", "name": d["title"], "description": d["desc"],
          "thumbnailUrl": f'{BASE}assets/video/docs/{d["film"]}.jpg', "contentUrl": f'{BASE}assets/video/docs/{d["film"]}.mp4',

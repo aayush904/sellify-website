@@ -230,13 +230,13 @@ DOCS = [
         ],
     },
     {
-        "slug": "ab-tests", "nav": "A/B tests", "film": "ab-tests",
-        "title": "A/B test an offer",
+        "slug": "ab-tests", "nav": "Offer A/B tests", "film": "ab-tests",
+        "title": "Offer A/B tests",
         "desc": "Show a second version of a Cartezy offer to part of your visitors and see which gets more add-to-carts.",
         "lede": "Show a second version of an offer to part of your visitors and keep the one that gets more add-to-carts.",
         "sections": [
             ("set-up", "Set up version B", """
-<p>Open a live offer. A/B tests work on quantity breaks, bundles, frequently bought together, mix and match and cart upsells.</p>
+<p>Open a live offer. Offer A/B tests work on quantity breaks, bundles, frequently bought together, mix and match and cart upsells.</p>
 {{SHOT:ab-off|A/B test section with the Set up version B button}}
 <ol class="doc-shot-steps">
 <li>Click <b>Set up version B</b>.</li>
