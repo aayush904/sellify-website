@@ -22,6 +22,7 @@ INSTALL = "https://app.cartezy.store/"
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700"
          "&amp;family=Inter:wght@400..600&amp;display=swap")
 TODAY = date.today().isoformat()
+INLINE_CSS = (ROOT / "assets/fonts/fonts.css").read_text() + "\n" + (ROOT / "site.css").read_text()
 import hashlib
 VER = hashlib.md5((ROOT / "site.css").read_bytes() + (ROOT / "main.js").read_bytes()).hexdigest()[:8]
 
@@ -98,10 +99,9 @@ def head(p, jsonld):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="/site.css?v={VER}">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>{INLINE_CSS}</style>
 {ld}<script src="/main.js?v={VER}" defer></script>
 </head>
 <body>
@@ -285,8 +285,9 @@ def shot(m):
             f'width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async"></a></figure>')
 
 
-def film_tag(f, title):
-    return (f'<video class="doc-film" controls playsinline preload="none" poster="/assets/video/docs/{f}.jpg" '
+def film_tag(f, title, small=False):
+    poster = f"/assets/video/docs/{f}-640.webp" if small else f"/assets/video/docs/{f}.jpg"
+    return (f'<video class="doc-film" controls playsinline preload="none" poster="{poster}" '
             f'width="1280" height="720" aria-label="{esc(title)}"><source src="/assets/video/docs/{f}.mp4" type="video/mp4">'
             f'<track kind="captions" src="/assets/video/docs/{f}.vtt" srclang="en" label="English" default></video>')
 
@@ -359,7 +360,7 @@ def docs_hub(guides):
         <p>{esc(d["lede"])}</p>
         <span class="more">Read the steps &rarr;</span>
       </a>""" for d in DOCS)
-    vids = "\n".join(f"""      <figure class="film-card">{film_tag(d["film"], d["title"])}
+    vids = "\n".join(f"""      <figure class="film-card">{film_tag(d["film"], d["title"], small=True)}
         <figcaption><a href="/docs/{d["slug"]}">{esc(d["nav"])}</a></figcaption></figure>""" for d in films)
     vsec = f"""
 <section class="section" aria-labelledby="films-h" style="padding-top:0">
